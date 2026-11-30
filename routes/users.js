@@ -12,7 +12,7 @@ module.exports = function (router) {
         // res.json({ message: 'My connection string is ' + connectionString });
         try {
             var selection = "";
-            var whereCommand = "";
+            var whereCommand = {};
             var sortCommand = "";
             var limit = 100;
             if (req.query.select) {
@@ -70,7 +70,7 @@ module.exports = function (router) {
         try {
             const userID = req.params.id;
             var selection = "";
-            var whereCommand = "";
+            var whereCommand = {};
             var sortCommand = "";
             if (req.query.select) {
                 selection = JSON.parse(req.query.select);
@@ -165,7 +165,7 @@ module.exports = function (router) {
         try {
             const userID = req.params.id;
             var selection = "";
-            var whereCommand = "";
+            var whereCommand = {};
             var sortCommand = "";
             if (req.query.select) {
                 selection = JSON.parse(req.query.select);

@@ -11,7 +11,7 @@ module.exports = function (router) {
         // res.json({ message: 'My connection string is ' + connectionString });
         try {
             var selection = "";
-            var whereCommand = "";
+            var whereCommand = {};
             var sortCommand = "";
             var limit = 100;
             if (req.query.select) {
