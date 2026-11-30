@@ -11,11 +11,23 @@ module.exports = function (router) {
         // res.json({ message: 'My connection string is ' + connectionString });
         try {
             var selection = "";
+            var whereCommand = "";
+            var sortCommand = "";
+            var limit = 100;
             if (req.query.select) {
                 selection = JSON.parse(req.query.select);
             }
-            const allTasks = await Task.find({}).select(selection);
-            res.status(200).json(allTasks);
+            if (req.query.where) {
+                whereCommand = JSON.parse(req.query.where);
+            }
+            if (req.query.sort) {
+                sortCommand = JSON.parse(req.query.sort);
+            }
+            if (req.query.limit) {
+                limit = req.query.limit;
+            }
+            const tasksList = await Task.find(whereCommand).select(selection).sort(sortCommand).limit(limit);
+            res.status(200).json(tasksList);
         } catch (error) {
             res.status(400).json({ message: error.message });
         }
