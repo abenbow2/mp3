@@ -24,7 +24,7 @@ module.exports = function (router) {
         // res.json({ message: 'My connection string is ' + connectionString });
         try {
 
-            const newUser = new User({
+            const newUser = User.create({
                 name: req.params.name,
                 email: req.params.email
             });
