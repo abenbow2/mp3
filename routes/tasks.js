@@ -26,10 +26,10 @@ module.exports = function (router) {
             }
             if (req.query.sort) {
                 sortCommand = JSON.parse(req.query.sort);
-                const tasksList = await Task.find(whereCommand).select(selection).sort(sortCommand).limit(limit);
+                const tasksList = await Task.find(whereCommand).select(selection).sort(sortCommand).limit(Number(limit));
                 res.status(200).json(tasksList);
             } else {
-                const tasksList = await Task.find(whereCommand).select(selection).limit(limit);
+                const tasksList = await Task.find(whereCommand).select(selection).limit(Number(limit));
                 res.status(200).json(tasksList);
             }
             
