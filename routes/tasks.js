@@ -20,9 +20,22 @@ module.exports = function (router) {
         // var connectionString = process.env.TOKEN;
         // res.json({ message: 'My connection string is ' + connectionString });
         try {
-            res.status(201);
+            const newTask = await Task.create({
+                name: req.body.name,
+                email: req.body.email
+            });
+            
+            res.status(201).json({
+                message: "OK",
+                data: {
+                    _id: newUser.id,
+                    email: newUser.email,
+                    name: newUser.name,
+                    dateCreated: newUser.dateCreated
+                }
+            });
         } catch (error) {
-            res.status(500).json({ message: error.message });
+            res.status(500).json({ message: error.message, data: {} });
         }
     });
 
