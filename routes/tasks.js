@@ -199,17 +199,7 @@ module.exports = function (router) {
             }
            
             const foundTask = await Task.findOneAndDelete({_id: taskID}).select(selection).sort(sortCommand);
-            res.status(200).json({
-                message: "OK",
-                data: {
-                    _id: foundTask.id,
-                    name: foundTask.name,
-                    description: foundTask.description,
-                    deadline: foundTask.deadline,
-                    assignedUser: foundTask.assignedUser,
-                    assignedUserName: foundTask.assignedUserName
-                }
-            });
+            res.status(204);
         } catch (error) {
             res.status(404).json({ message: error.message });
         }
