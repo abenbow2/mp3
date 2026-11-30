@@ -23,11 +23,12 @@ module.exports = function (router) {
         // var connectionString = process.env.TOKEN;
         // res.json({ message: 'My connection string is ' + connectionString });
         try {
-
+            console.log(req.body);
             const newUser = await User.create({
-                name: req.params.name,
-                email: req.params.email
+                name: req.body.name,
+                email: req.body.email
             });
+            
             res.status(201).json({
                 message: "OK",
                 data: {
