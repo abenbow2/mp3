@@ -13,13 +13,17 @@ module.exports = function (router) {
         try {
             var selection = "";
             var whereCommand = "";
+            var sortCommand = "";
             if (req.query.select) {
                 selection = JSON.parse(req.query.select);
             }
             if (req.query.where) {
                 whereCommand = JSON.parse(req.query.where);
             }
-            const usersList = await User.find(whereCommand).select(selection);
+            if (req.query.sort) {
+                sortCommand = JSON.parse(req.query.sort);
+            }
+            const usersList = await User.find(whereCommand).select(selection).sort(sortCommand);
             res.status(200).json(usersList);
         } catch (error) {
             res.status(400).json({ message: error.message });
@@ -56,12 +60,19 @@ module.exports = function (router) {
         try {
             const userID = req.params.id;
             var selection = "";
-            
+            var whereCommand = "";
+            var sortCommand = "";
             if (req.query.select) {
                 selection = JSON.parse(req.query.select);
             }
+            if (req.query.where) {
+                whereCommand = JSON.parse(req.query.where);
+            }
+            if (req.query.sort) {
+                sortCommand = JSON.parse(req.query.sort);
+            }
            
-            const foundUser = await User.findOne({_id: userID}).select(selection);
+            const foundUser = await User.findOne({_id: userID}).select(selection).sort(sortCommand);
             res.status(200).json({
                 message: "OK",
                 data: {
