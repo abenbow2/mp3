@@ -68,7 +68,40 @@ module.exports = function (router) {
         // var connectionString = process.env.TOKEN;
         // res.json({ message: 'My connection string is ' + connectionString });
         try {
-            res.status(200);
+            const taskID = req.params.id;
+            var selection = "";
+            var whereCommand = {};
+            var sortCommand = {};
+            if (req.query.select) {
+                selection = JSON.parse(req.query.select);
+            }
+            if (req.query.sort) {
+                sortCommand = JSON.parse(req.query.sort);
+            }
+            if (req.query.where) {
+                whereCommand = JSON.parse(req.query.where);
+                const foundTask = await User.findOne(whereCommand).select(selection).sort(sortCommand);
+                res.status(200).json({
+                    message: "OK",
+                    data: {
+                        _id: foundTask.id,
+                        email: foundTask.email,
+                        name: foundTask.name
+                    }
+                });
+            }
+           
+            const foundTask = await Task.findOne({_id: taskID}).select(selection).sort(sortCommand);
+            res.status(200).json({
+                message: "OK",
+                data: {
+                    _id: newTask.id,
+                    name: newTask.name,
+                    description: newTask.description,
+                    assignedUser: newTask.assignedUser,
+                    assignedUserName: newTask.assignedUserName
+                }
+            });
         } catch (error) {
             res.status(404).json({ message: error.message });
         }
@@ -111,14 +144,14 @@ module.exports = function (router) {
 
                 await foundTask.save();
                 res.status(200).json({
-                message: "OK",
-                data: {
-                    _id: newTask.id,
-                    name: newTask.name,
-                    description: newTask.description,
-                    assignedUser: newTask.assignedUser,
-                    assignedUserName: newTask.assignedUserName
-                }
+                    message: "OK",
+                    data: {
+                        _id: newTask.id,
+                        name: newTask.name,
+                        description: newTask.description,
+                        assignedUser: newTask.assignedUser,
+                        assignedUserName: newTask.assignedUserName
+                    }
                 });
             } else {
                 res.status(404).json({ message: "Task not found." });
