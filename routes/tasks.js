@@ -22,14 +22,20 @@ module.exports = function (router) {
         try {
             const newTask = await Task.create({
                 name: req.body.name,
-                deadline: req.body.deadline
+                deadline: req.body.deadline,
+                description: req.body.description,
+                assignedUser: req.body.assignedUser,
+                assignedUserName: req.body.assignedUserName,
             });
             
             res.status(201).json({
                 message: "OK",
                 data: {
                     _id: newTask.id,
-                    name: newTask.name
+                    name: newTask.name,
+                    description: newTask.description,
+                    assignedUser: newTask.assignedUser,
+                    assignedUserName: newTask.assignedUserName,
                 }
             });
         } catch (error) {
