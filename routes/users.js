@@ -27,8 +27,14 @@ module.exports = function (router) {
             if (req.query.limit) {
                 limit = req.query.limit;
             }
-            const usersList = await User.find(whereCommand).select(selection).sort(sortCommand).limit(limit);
-            res.status(200).json(usersList);
+            if (req.query.sort) {
+                sortCommand = JSON.parse(req.query.sort);
+                const usersList = await User.find(whereCommand).select(selection).sort(sortCommand).limit(limit);
+                res.status(200).json(usersList);
+            } else {
+                const usersList = await User.find(whereCommand).select(selection).limit(limit);
+                res.status(200).json(usersList);
+            }
         } catch (error) {
             res.status(400).json({ message: error.message });
         }
