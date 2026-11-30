@@ -11,8 +11,12 @@ module.exports = function (router) {
         // var connectionString = process.env.TOKEN;
         // res.json({ message: 'My connection string is ' + connectionString });
         try {
-            const allUser = await User.find({}).select(req.params.select);
-            res.status(200).json(allUser);
+            var selection = "";
+            if (req.params.select) {
+                selection = JSON.parse(req.params.select);
+            }
+            const usersList = await User.find({}).select(selection);
+            res.status(200).json(usersList);
         } catch (error) {
             res.status(400).json({ message: error.message });
         }
