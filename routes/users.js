@@ -89,11 +89,27 @@ module.exports = function (router) {
             const foundUser = await User.findOne({_id: userID}).select(selection);
             if (foundUser) {
                 if (req.body.name) {
-                    foundUser.name = req.body.name;
+                    const nameExists = User.findOne({name: req.body.name});
+                    if (!nameExists) {
+                        foundUser.name = req.body.name;
+                    } else {
+                        res.status(400).json({ message: "User with name exists." });
+                    }
+                    
                 }
                 if (req.body.email) {
-                    foundUser.name = req.body.email;
+                    const emailExists = User.findOne({email: req.body.email});
+                    if (!emailExists) {
+                        foundUser.email = req.body.email;
+                    } else {
+                        res.status(400).json({ message: "User with email exists." });
+                    }
                 }
+                if (req.body.pendingTasks) {
+                    foundUser.pendingTasks = req.body.pendingTasks;
+                }
+
+                // need to add updated tasks
 
                 await foundUser.save();
                 res.status(200).json({
