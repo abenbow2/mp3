@@ -139,12 +139,31 @@ module.exports = function (router) {
                 if (req.body.description) {
                     foundTask.description = req.body.description;
                 }
+                if (req.body.completed) {
+                    if (!(req.body.completed == foundTask.completed)) {
+                        if (req.body.completed) {
+                            // now completed!
+                            // const owningUser = User.findOneAndUpdate({_id: assignedUser}, {$pull: {pendingTasks: {_id: taskID }}}, { safe: true, multi: false });
+                            const owningUser = await User.findById(assignedUser);
+                            owningUser.pendingTasks.pull(taskID);
+                            await owningUser.save();
+
+                        } else {
+                            // back to false!
+                            const owningUser = await User.findById(assignedUser);
+                            owningUser.pendingTasks.push(taskID);
+                            await owningUser.save();
+                        }
+                        
+                    }
+                }
                 if (req.body.assignedUser) {
                     foundTask.assignedUser = req.body.assignedUser;
                 }
                 if (req.body.assignedUserName) {
                     foundTask.assignedUserName = req.body.assignedUserName;
                 }
+                
 
                 // need to add updated tasks
 
