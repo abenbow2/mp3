@@ -51,7 +51,11 @@ module.exports = function (router) {
         // res.json({ message: 'My connection string is ' + connectionString });
         try {
             const userID = req.params.id;
-            const foundUser = await User.findOne({_id: userID});
+            var selection = "";
+            if (req.query.select) {
+                selection = JSON.parse(req.query.select);
+            }
+            const foundUser = await User.findOne({_id: userID}).select(selection);
             res.status(200).json({
                 message: "OK",
                 data: {
