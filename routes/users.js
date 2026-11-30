@@ -6,6 +6,7 @@ module.exports = function (router) {
     var userRoute = router.route('/users');
     var userID = router.route('/users/:id');
 
+    // GET
     userRoute.get(async function (req, res) {
         // var connectionString = process.env.TOKEN;
         // res.json({ message: 'My connection string is ' + connectionString });
@@ -16,12 +17,17 @@ module.exports = function (router) {
             res.status(400).json({ message: error.message });
         }
     });
+
+    // POST
     userRoute.post(async function (req, res) {
         // var connectionString = process.env.TOKEN;
         // res.json({ message: 'My connection string is ' + connectionString });
         try {
 
-            const newUser = new User()
+            const newUser = new User({
+                name: req.body.name,
+                email: req.body.email
+            });
             res.status(201).json({
                 message: "OK",
                 data: {
