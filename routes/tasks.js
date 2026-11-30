@@ -27,9 +27,10 @@ module.exports = function (router) {
                 whereCommand = JSON.parse(req.query.where);
                 const tasksList = await Task.find(whereCommand).select(selection).sort(sortCommand).limit(Number(limit)); 
                 res.status(200).json(tasksList);
-            }
-            const tasksList = await Task.find({}).select(selection).sort(sortCommand).limit(Number(limit));
-            res.status(200).json(tasksList);
+            } else {
+                const tasksList = await Task.find({}).select(selection).sort(sortCommand).limit(Number(limit));
+                res.status(200).json(tasksList);
+            }            
         } catch (error) {
             res.status(400).json({ message: error.message });
         }
