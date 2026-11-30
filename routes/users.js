@@ -4,7 +4,7 @@ const User = require('../models/user.js');
 module.exports = function (router) {
 
     var userRoute = router.route('/users');
-    var userID = router.route('/users/:id');
+    var userIDRoute = router.route('/users/:id');
 
     // GET
     userRoute.get(async function (req, res) {
@@ -42,7 +42,26 @@ module.exports = function (router) {
         }
     });
 
-    userID.get(async function (req, res) {
+    userIDRoute.get(async function (req, res) {
+        // var connectionString = process.env.TOKEN;
+        // res.json({ message: 'My connection string is ' + connectionString });
+        try {
+            const userID = req.params.id;
+            const foundUser = await User.findOne({_id: userID});
+            res.status(200).json({
+                message: "OK",
+                data: {
+                    _id: foundUser.id,
+                    email: foundUser.email,
+                    name: foundUser.name
+                }
+            });
+        } catch (error) {
+            res.status(404).json({ message: error.message });
+        }
+    });
+
+    userIDRoute.put(async function (req, res) {
         // var connectionString = process.env.TOKEN;
         // res.json({ message: 'My connection string is ' + connectionString });
         try {
@@ -52,17 +71,7 @@ module.exports = function (router) {
         }
     });
 
-    userID.put(async function (req, res) {
-        // var connectionString = process.env.TOKEN;
-        // res.json({ message: 'My connection string is ' + connectionString });
-        try {
-            res.status(200);
-        } catch (error) {
-            res.status(404).json({ message: error.message });
-        }
-    });
-
-    userID.delete(async function (req, res) {
+    userIDRoute.delete(async function (req, res) {
         // var connectionString = process.env.TOKEN;
         // res.json({ message: 'My connection string is ' + connectionString });
         try {
