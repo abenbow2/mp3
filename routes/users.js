@@ -12,8 +12,8 @@ module.exports = function (router) {
         // res.json({ message: 'My connection string is ' + connectionString });
         try {
             var selection = "";
-            if (req.params.select) {
-                selection = JSON.parse(req.params.select);
+            if (req.query.select) {
+                selection = JSON.parse(req.query.select);
             }
             const usersList = await User.find({}).select(selection);
             res.status(200).json(usersList);
