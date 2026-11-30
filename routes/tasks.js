@@ -95,11 +95,11 @@ module.exports = function (router) {
             res.status(200).json({
                 message: "OK",
                 data: {
-                    _id: newTask.id,
-                    name: newTask.name,
-                    description: newTask.description,
-                    assignedUser: newTask.assignedUser,
-                    assignedUserName: newTask.assignedUserName
+                    _id: foundTask.id,
+                    name: foundTask.name,
+                    description: foundTask.description,
+                    assignedUser: foundTask.assignedUser,
+                    assignedUserName: foundTask.assignedUserName
                 }
             });
         } catch (error) {
