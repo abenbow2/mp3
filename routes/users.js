@@ -13,7 +13,7 @@ module.exports = function (router) {
         try {
             var selection = "";
             var whereCommand = {};
-            var sortCommand = "";
+            var sortCommand = {};
             var limit = 100;
             if (req.query.select) {
                 selection = JSON.parse(req.query.select);
@@ -71,7 +71,7 @@ module.exports = function (router) {
             const userID = req.params.id;
             var selection = "";
             var whereCommand = {};
-            var sortCommand = "";
+            var sortCommand = {};
             if (req.query.select) {
                 selection = JSON.parse(req.query.select);
             }
@@ -166,7 +166,7 @@ module.exports = function (router) {
             const userID = req.params.id;
             var selection = "";
             var whereCommand = {};
-            var sortCommand = "";
+            var sortCommand = {};
             if (req.query.select) {
                 selection = JSON.parse(req.query.select);
             }

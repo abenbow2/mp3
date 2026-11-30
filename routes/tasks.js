@@ -12,7 +12,7 @@ module.exports = function (router) {
         try {
             var selection = "";
             var whereCommand = {};
-            var sortCommand = "";
+            var sortCommand = {};
             var limit = 100;
             if (req.query.select) {
                 selection = JSON.parse(req.query.select);
