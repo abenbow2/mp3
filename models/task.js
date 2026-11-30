@@ -12,8 +12,6 @@ var TaskSchema = new mongoose.Schema({
     dateCreated: {type: Date, default: Date.now}
 });
 
-db.tasks.dropIndex("email_1");
-
 // Export the Mongoose model
 const Task = mongoose.model('Task', TaskSchema);
 module.exports = Task;
