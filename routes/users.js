@@ -12,10 +12,14 @@ module.exports = function (router) {
         // res.json({ message: 'My connection string is ' + connectionString });
         try {
             var selection = "";
+            var whereCommand = "";
             if (req.query.select) {
                 selection = JSON.parse(req.query.select);
             }
-            const usersList = await User.find({}).select(selection);
+            if (req.query.where) {
+                whereCommand = JSON.parse(req.query.where);
+            }
+            const usersList = await User.find(whereCommand).select(selection);
             res.status(200).json(usersList);
         } catch (error) {
             res.status(400).json({ message: error.message });
@@ -52,9 +56,11 @@ module.exports = function (router) {
         try {
             const userID = req.params.id;
             var selection = "";
+            
             if (req.query.select) {
                 selection = JSON.parse(req.query.select);
             }
+           
             const foundUser = await User.findOne({_id: userID}).select(selection);
             res.status(200).json({
                 message: "OK",

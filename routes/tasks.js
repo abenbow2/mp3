@@ -10,7 +10,11 @@ module.exports = function (router) {
         // var connectionString = process.env.TOKEN;
         // res.json({ message: 'My connection string is ' + connectionString });
         try {
-            const allTasks = await Task.find({});
+            var selection = "";
+            if (req.query.select) {
+                selection = JSON.parse(req.query.select);
+            }
+            const allTasks = await Task.find({}).select(selection);
             res.status(200).json(allTasks);
         } catch (error) {
             res.status(400).json({ message: error.message });
