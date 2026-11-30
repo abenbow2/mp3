@@ -98,6 +98,7 @@ module.exports = function (router) {
                     _id: foundTask.id,
                     name: foundTask.name,
                     description: foundTask.description,
+                    deadline: foundTask.deadline,
                     assignedUser: foundTask.assignedUser,
                     assignedUserName: foundTask.assignedUserName
                 }
@@ -146,11 +147,12 @@ module.exports = function (router) {
                 res.status(200).json({
                     message: "OK",
                     data: {
-                        _id: newTask.id,
-                        name: newTask.name,
-                        description: newTask.description,
-                        assignedUser: newTask.assignedUser,
-                        assignedUserName: newTask.assignedUserName
+                        _id: foundTask.id,
+                        name: foundTask.name,
+                        description: foundTask.description,
+                        deadline: foundTask.deadline,
+                        assignedUser: foundTask.assignedUser,
+                        assignedUserName: foundTask.assignedUserName
                     }
                 });
             } else {
