@@ -120,7 +120,7 @@ module.exports = function (router) {
             if (foundUser) {
                 if (req.body.name) {
                     const nameExists = User.findOne({name: req.body.name});
-                    if (!nameExists) {
+                    if (!nameExists || nameExists.name == foundUser.name) {
                         foundUser.name = req.body.name;
                     } else {
                         res.status(400).json({ message: "User with name exists." });
