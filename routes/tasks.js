@@ -25,7 +25,7 @@ module.exports = function (router) {
                 limit = parseInt(req.query.limit);
             }
             if (req.query.sort) {
-                sortCommand = JSON.parse(req.query.sort);
+                sortCommand = req.query.sort;
                 const tasksList = await Task.find(whereCommand).select(selection).sort(sortCommand).limit(Number(limit));
                 res.status(200).json(tasksList);
             } else {
@@ -183,17 +183,7 @@ module.exports = function (router) {
             if (req.query.where) {
                 whereCommand = JSON.parse(req.query.where);
                 const foundTask = await Task.findOneAndDelete(whereCommand).select(selection).sort(sortCommand);
-                res.status(200).json({
-                    message: "OK",
-                    data: {
-                        _id: foundTask.id,
-                        name: foundTask.name,
-                        description: foundTask.description,
-                        deadline: foundTask.deadline,
-                        assignedUser: foundTask.assignedUser,
-                        assignedUserName: foundTask.assignedUserName
-                    }
-                });
+                res.status(204).json({ message: "Task deleted" });
 
                 // need to update task lists of users!
             }
