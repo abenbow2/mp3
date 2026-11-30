@@ -1,4 +1,5 @@
-const User = require('../models/User.js');
+const User = require('../models/user.js');
+const Task = require('../models/task.js');
 
 module.exports = function (router) {
 
