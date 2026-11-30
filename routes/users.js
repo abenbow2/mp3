@@ -79,7 +79,35 @@ module.exports = function (router) {
         // var connectionString = process.env.TOKEN;
         // res.json({ message: 'My connection string is ' + connectionString });
         try {
-            res.status(200);
+            const userID = req.params.id;
+            var selection = "";
+            
+            if (req.query.select) {
+                selection = JSON.parse(req.query.select);
+            }
+           
+            const foundUser = await User.findOne({_id: userID}).select(selection);
+            if (foundUser) {
+                if (req.body.name) {
+                    foundUser.name = req.body.name;
+                }
+                if (req.body.email) {
+                    foundUser.name = req.body.email;
+                }
+
+                await foundUser.save();
+                res.status(200).json({
+                message: "OK",
+                data: {
+                    _id: foundUser.id,
+                    email: foundUser.email,
+                    name: foundUser.name
+                    }
+                });
+            } else {
+                res.status(404).json({ message: "User not found." });
+            }
+            
         } catch (error) {
             res.status(404).json({ message: error.message });
         }
