@@ -11,4 +11,4 @@ var UserSchema = new mongoose.Schema({
 
 // Export the Mongoose model
 const User = mongoose.model('User', UserSchema);
-export default User;
+module.exports = User;

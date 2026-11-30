@@ -1,5 +1,5 @@
-// const User = require('../models/User');
-import User from '../models/user.js';
+const User = require('../models/User');
+//import User from '../models/user.js';
 
 module.exports = function (router) {
 

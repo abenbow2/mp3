@@ -1,4 +1,4 @@
-const userschema = require('../models/user.js');
+const User = require('../models/User.js');
 
 module.exports = function (router) {
 
