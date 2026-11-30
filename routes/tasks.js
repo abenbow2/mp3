@@ -17,22 +17,19 @@ module.exports = function (router) {
             if (req.query.select) {
                 selection = JSON.parse(req.query.select);
             }
-            if (req.query.where) {
-                whereCommand = JSON.parse(req.query.where);
-            }
-            
             if (req.query.limit) {
                 limit = parseInt(req.query.limit);
             }
             if (req.query.sort) {
-                sortCommand = req.query.sort;
-                const tasksList = await Task.find(whereCommand).select(selection).sort(sortCommand).limit(Number(limit));
-                res.status(200).json(tasksList);
-            } else {
-                const tasksList = await Task.find(whereCommand).select(selection).limit(Number(limit));
+                sortCommand = JSON.parse(req.query.sort);
+            }
+            if (req.query.where) {
+                whereCommand = JSON.parse(req.query.where);
+                const tasksList = await Task.find(whereCommand).select(selection).sort(sortCommand).limit(Number(limit)); 
                 res.status(200).json(tasksList);
             }
-            
+            const tasksList = await Task.find({}).select(selection).sort(sortCommand).limit(Number(limit));
+            res.status(200).json(tasksList);
         } catch (error) {
             res.status(400).json({ message: error.message });
         }
