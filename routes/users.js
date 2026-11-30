@@ -38,7 +38,7 @@ module.exports = function (router) {
                 }
             });
         } catch (error) {
-            res.status(500).json({ message: error.message, data: {} });
+            res.status(400).json({ message: error.message, data: {} });
         }
     });
 
