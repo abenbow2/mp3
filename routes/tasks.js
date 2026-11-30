@@ -80,13 +80,16 @@ module.exports = function (router) {
             }
             if (req.query.where) {
                 whereCommand = JSON.parse(req.query.where);
-                const foundTask = await User.findOne(whereCommand).select(selection).sort(sortCommand);
+                const foundTask = await Task.findOne(whereCommand).select(selection).sort(sortCommand);
                 res.status(200).json({
                     message: "OK",
                     data: {
                         _id: foundTask.id,
-                        email: foundTask.email,
-                        name: foundTask.name
+                        name: foundTask.name,
+                        description: foundTask.description,
+                        deadline: foundTask.deadline,
+                        assignedUser: foundTask.assignedUser,
+                        assignedUserName: foundTask.assignedUserName
                     }
                 });
             }
