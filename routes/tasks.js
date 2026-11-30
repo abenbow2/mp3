@@ -4,7 +4,7 @@ const Task = require('../models/task.js');
 module.exports = function (router) {
 
     var taskRoute = router.route('/tasks');
-    var taskID = router.route('/tasks/:id');
+    var taskIDRoute = router.route('/tasks/:id');
 
     taskRoute.get(async function (req, res) {
         // var connectionString = process.env.TOKEN;
@@ -41,7 +41,7 @@ module.exports = function (router) {
                 deadline: req.body.deadline,
                 description: req.body.description,
                 assignedUser: req.body.assignedUser,
-                assignedUserName: req.body.assignedUserName,
+                assignedUserName: req.body.assignedUserName
             });
             
             res.status(201).json({
@@ -51,7 +51,7 @@ module.exports = function (router) {
                     name: newTask.name,
                     description: newTask.description,
                     assignedUser: newTask.assignedUser,
-                    assignedUserName: newTask.assignedUserName,
+                    assignedUserName: newTask.assignedUserName
                 }
             });
         } catch (error) {
@@ -59,7 +59,7 @@ module.exports = function (router) {
         }
     });
 
-    taskID.get(async function (req, res) {
+    taskIDRoute.get(async function (req, res) {
         // var connectionString = process.env.TOKEN;
         // res.json({ message: 'My connection string is ' + connectionString });
         try {
@@ -69,27 +69,61 @@ module.exports = function (router) {
         }
     });
 
-    taskID.post(async function (req, res) {
+    taskIDRoute.put(async function (req, res) {
         // var connectionString = process.env.TOKEN;
         // res.json({ message: 'My connection string is ' + connectionString });
+        
         try {
-            res.status(201);
-        } catch (error) {
-            res.status(400).json({ message: error.message });
-        }
-    });
+            const taskID = req.params.id;
+            var selection = "";
+            
+            if (req.query.select) {
+                selection = JSON.parse(req.query.select);
+            }
+           
+            const foundTask = await Task.findOne({_id: taskID}).select(selection);
+            if (foundTask) {
+                if (req.body.name) {
+                    const nameExists = Task.findOne({name: req.body.name});
+                    if (!nameExists) {
+                        foundTask.name = req.body.name;
+                    } else {
+                        res.status(400).json({ message: "Task with name exists." });
+                    }
+                    
+                }
+                if (req.body.description) {
+                    foundTask.description = req.body.description;
+                }
+                if (req.body.assignedUser) {
+                    foundTask.assignedUser = req.body.assignedUser;
+                }
+                if (req.body.assignedUserName) {
+                    foundTask.assignedUserName = req.body.assignedUserName;
+                }
 
-    taskID.put(async function (req, res) {
-        // var connectionString = process.env.TOKEN;
-        // res.json({ message: 'My connection string is ' + connectionString });
-        try {
-            res.status(200);
+                // need to add updated tasks
+
+                await foundTask.save();
+                res.status(200).json({
+                message: "OK",
+                data: {
+                    _id: newTask.id,
+                    name: newTask.name,
+                    description: newTask.description,
+                    assignedUser: newTask.assignedUser,
+                    assignedUserName: newTask.assignedUserName
+                }
+                });
+            } else {
+                res.status(404).json({ message: "Task not found." });
+            }
         } catch (error) {
             res.status(404).json({ message: error.message });
         }
     });
 
-    taskID.delete(async function (req, res) {
+    taskIDRoute.delete(async function (req, res) {
         // var connectionString = process.env.TOKEN;
         // res.json({ message: 'My connection string is ' + connectionString });
         try {

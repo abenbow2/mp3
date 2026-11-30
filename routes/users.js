@@ -69,11 +69,20 @@ module.exports = function (router) {
             if (req.query.select) {
                 selection = JSON.parse(req.query.select);
             }
-            if (req.query.where) {
-                whereCommand = JSON.parse(req.query.where);
-            }
             if (req.query.sort) {
                 sortCommand = JSON.parse(req.query.sort);
+            }
+            if (req.query.where) {
+                whereCommand = JSON.parse(req.query.where);
+                const foundUser = await User.findOne(whereCommand).select(selection).sort(sortCommand);
+                res.status(200).json({
+                    message: "OK",
+                    data: {
+                        _id: foundUser.id,
+                        email: foundUser.email,
+                        name: foundUser.name
+                    }
+                });
             }
            
             const foundUser = await User.findOne({_id: userID}).select(selection).sort(sortCommand);
@@ -148,7 +157,38 @@ module.exports = function (router) {
         // var connectionString = process.env.TOKEN;
         // res.json({ message: 'My connection string is ' + connectionString });
         try {
-            res.status(200);
+            const userID = req.params.id;
+            var selection = "";
+            var whereCommand = "";
+            var sortCommand = "";
+            if (req.query.select) {
+                selection = JSON.parse(req.query.select);
+            }
+            if (req.query.sort) {
+                sortCommand = JSON.parse(req.query.sort);
+            }
+            if (req.query.where) {
+                whereCommand = JSON.parse(req.query.where);
+                const foundUser = await User.findOneAndDelete(whereCommand).select(selection).sort(sortCommand);
+                res.status(200).json({
+                    message: "OK",
+                    data: {
+                        _id: foundUser.id,
+                        email: foundUser.email,
+                        name: foundUser.name
+                    }
+                });
+            }
+           
+            const foundUser = await User.findOneAndDelete({_id: userID}).select(selection).sort(sortCommand);
+            res.status(200).json({
+                message: "OK",
+                data: {
+                    _id: foundUser.id,
+                    email: foundUser.email,
+                    name: foundUser.name
+                }
+            });
         } catch (error) {
             res.status(404).json({ message: error.message });
         }
