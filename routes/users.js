@@ -25,8 +25,8 @@ module.exports = function (router) {
         try {
 
             const newUser = new User({
-                name: req.body.name,
-                email: req.body.email
+                name: req.params.name,
+                email: req.params.email
             });
             res.status(201).json({
                 message: "OK",
