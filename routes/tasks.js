@@ -170,7 +170,46 @@ module.exports = function (router) {
         // var connectionString = process.env.TOKEN;
         // res.json({ message: 'My connection string is ' + connectionString });
         try {
-            res.status(200);
+            const taskID = req.params.id;
+            var selection = "";
+            var whereCommand = {};
+            var sortCommand = {};
+            if (req.query.select) {
+                selection = JSON.parse(req.query.select);
+            }
+            if (req.query.sort) {
+                sortCommand = JSON.parse(req.query.sort);
+            }
+            if (req.query.where) {
+                whereCommand = JSON.parse(req.query.where);
+                const foundTask = await Task.findOneAndDelete(whereCommand).select(selection).sort(sortCommand);
+                res.status(200).json({
+                    message: "OK",
+                    data: {
+                        _id: foundTask.id,
+                        name: foundTask.name,
+                        description: foundTask.description,
+                        deadline: foundTask.deadline,
+                        assignedUser: foundTask.assignedUser,
+                        assignedUserName: foundTask.assignedUserName
+                    }
+                });
+
+                // need to update task lists of users!
+            }
+           
+            const foundTask = await Task.findOneAndDelete({_id: taskID}).select(selection).sort(sortCommand);
+            res.status(200).json({
+                message: "OK",
+                data: {
+                    _id: foundTask.id,
+                    name: foundTask.name,
+                    description: foundTask.description,
+                    deadline: foundTask.deadline,
+                    assignedUser: foundTask.assignedUser,
+                    assignedUserName: foundTask.assignedUserName
+                }
+            });
         } catch (error) {
             res.status(404).json({ message: error.message });
         }
