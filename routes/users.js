@@ -25,7 +25,7 @@ module.exports = function (router) {
                 sortCommand = JSON.parse(req.query.sort);
             }
             if (req.query.limit) {
-                limit = req.query.limit;
+                limit = parseInt(req.query.limit);
             }
             if (req.query.sort) {
                 sortCommand = JSON.parse(req.query.sort);
