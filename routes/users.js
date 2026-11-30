@@ -34,8 +34,7 @@ module.exports = function (router) {
                 data: {
                     _id: newUser.id,
                     email: newUser.email,
-                    name: newUser.name,
-                    dateCreated: newUser.dateCreated
+                    name: newUser.name
                 }
             });
         } catch (error) {
