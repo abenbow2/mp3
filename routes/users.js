@@ -187,7 +187,7 @@ module.exports = function (router) {
             }
            
             const foundUser = await User.findOneAndDelete({_id: userID}).select(selection).sort(sortCommand);
-            res.status(204);
+            res.status(204).json({ message: "User deleted" });;
         } catch (error) {
             res.status(404).json({ message: error.message });
         }
