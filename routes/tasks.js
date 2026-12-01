@@ -129,7 +129,7 @@ module.exports = function (router) {
             if (foundTask) {
                 if (req.body.name) {
                     const nameExists = Task.findOne({name: req.body.name});
-                    if (!nameExists || nameExists.name == foundTask.name) {
+                    if (!nameExists || req.body.name == foundTask.name) {
                         foundTask.name = req.body.name;
                     } else {
                         res.status(400).json({ message: "Task with name exists." });
