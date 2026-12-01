@@ -37,7 +37,7 @@ module.exports = function (router) {
             if (req.query.count && req.query.count == true) {
                 res.status(200).json({ message: `${tasksList.length}`});
             }
-            res.status(200).json({ message: "OK", data: typeof(tasksList)});         
+            res.status(200).json(tasksList);         
         } catch (error) {
             res.status(400).json({ message: error.message });
         }
