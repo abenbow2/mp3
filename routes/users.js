@@ -127,7 +127,7 @@ module.exports = function (router) {
                     if (!nameExists || nameExists.name == foundUser.name) {
                         foundUser.name = req.body.name;
                     } else if (typeof(nameExists.name) != typeof(foundUser.name)) {
-                        res.status(400).json({ message: "Different types" });
+                        res.status(400).json({ message: `${typeof(nameExists.name)} != ${typeof(foundUser.name)}` });
                     }
                     else {
                         res.status(400).json({ message: "User with name exists." });
