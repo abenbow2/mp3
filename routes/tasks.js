@@ -169,7 +169,7 @@ module.exports = function (router) {
                     const validUser = User.findOne({_id: foundTask.assignedUser});
                     if (req.body.assignedUser == "") {
                         foundTask.assignedUserName = "unassigned";
-                    } else if (!validUser) {
+                    } else if (!validUser || validUser == {}) {
                         res.status(404).json({ message: "User does not exist." });
                     } 
                     else if ((req.body.assignedUserName != validUser.name) && (req.body.assignedUserName != "unassigned")) {
