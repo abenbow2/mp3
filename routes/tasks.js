@@ -159,9 +159,19 @@ module.exports = function (router) {
                 }
                 if (req.body.assignedUser) {
                     foundTask.assignedUser = req.body.assignedUser;
+                    await foundTask.save();
                 }
                 if (req.body.assignedUserName) {
                     foundTask.assignedUserName = req.body.assignedUserName;
+                    const validUser = User.findOne({_id: foundTask.assignedUser});
+                    if (req.body.assignedUser == "") {
+                        foundTask.assignedUserName = "unassigned";
+                    } else if (!validUser) {
+                        res.status(404).json({ message: "User does not exist." });
+                    } 
+                    else if (req.body.assignedUserName != validUser.name) {
+                        res.status(400).json({ message: "Username does not match." });
+                    }
                 }
                 
 

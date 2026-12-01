@@ -137,7 +137,7 @@ module.exports = function (router) {
                 }
                 if (req.body.email) {
                     const emailExists = User.findOne({email: req.body.email});
-                    if (!emailExists) {
+                    if (!emailExists || req.body.email === foundUser.email) {
                         foundUser.email = req.body.email;
                     } else {
                         res.status(400).json({ message: "User with email exists." });
