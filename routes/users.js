@@ -16,15 +16,11 @@ module.exports = function (router) {
             var sortCommand = {};
             var limit = 100;
             var skip = 0;
-            let usersList = [];
             if (req.query.select) {
                 selection = JSON.parse(req.query.select);
             }
             if (req.query.where) {
                 whereCommand = JSON.parse(req.query.where);
-            }
-            if (req.query.sort) {
-                sortCommand = JSON.parse(req.query.sort);
             }
             if (req.query.limit) {
                 limit = parseInt(req.query.limit);
@@ -32,17 +28,18 @@ module.exports = function (router) {
             if (req.query.skip) {
                 skip = parseInt(req.query.skip);
             }
+            if (req.query.count && req.query.count == true) {
+                const countUsersList = await User.find(whereCommand).select(selection).sort(sortCommand).skip(skip).limit(limit);
+                res.status(200).json(countUsersList.length);
+            }
             if (req.query.sort) {
                 sortCommand = JSON.parse(req.query.sort);
-                usersList = await User.find(whereCommand).select(selection).sort(sortCommand).skip(skip).limit(limit);
+                const usersList = await User.find(whereCommand).select(selection).sort(sortCommand).skip(skip).limit(limit);
+                res.status(200).json(usersList);
             } else {
-                usersList = await User.find(whereCommand).select(selection).skip(skip).limit(limit);
-                
+                const usersList = await User.find(whereCommand).select(selection).skip(skip).limit(limit);
+                res.status(200).json(usersList);
             }
-            if (req.query.count && req.query.count == true) {
-                res.status(200).json({ message: `${tasksList.length}`});
-            }
-            res.status(200).json(usersList);
         } catch (error) {
             res.status(400).json({ message: error.message });
         }
