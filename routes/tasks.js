@@ -35,7 +35,7 @@ module.exports = function (router) {
                 tasksList = await Task.find({}).select(selection).sort(sortCommand).skip(skip).limit(Number(limit));
             }
             if (req.query.count && req.query.count == true) {
-                res.status(200).json({ message: `${tasksList.length}`};
+                res.status(200).json({ message: `${tasksList.length}`});
             }
             res.status(200).json(tasksList);         
         } catch (error) {
