@@ -31,10 +31,10 @@ module.exports = function (router) {
             if (req.query.where) {
                 whereCommand = JSON.parse(req.query.where);
                 const newTasksList = await Task.find(whereCommand).select(selection).sort(sortCommand).skip(skip).limit(Number(limit));
-                res.status(200).json({ message: `${typeof(tasksList)} vs ${typeof(newTasksList)}`});
+                res.status(200).json({ message: `${typeof(tasksList)} vs ${typeof(newTasksList)}`, data: newTasksList});
             } else {
                 const newTasksList = await Task.find({}).select(selection).sort(sortCommand).skip(skip).limit(Number(limit));
-                res.status(200).json({ message: `${typeof(tasksList)} vs ${typeof(newTasksList)}`});
+                res.status(200).json({ message: `${typeof(tasksList)} vs ${typeof(newTasksList)}`, data: newTasksList});
             }
             if (req.query.count && req.query.count == true) {
                 res.status(200).json({ message: `${tasksList.length}`});
