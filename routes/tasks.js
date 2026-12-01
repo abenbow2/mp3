@@ -169,8 +169,8 @@ module.exports = function (router) {
                     } else if (!validUser) {
                         res.status(404).json({ message: "User does not exist." });
                     } 
-                    else if (req.body.assignedUserName != validUser.name) {
-                        res.status(400).json({ message: "Username does not match." });
+                    else if ((req.body.assignedUserName != validUser.name) && (req.body.assignedUserName != "unassigned")) {
+                        res.status(400).json({ message: `Username does not match. (${req.body.assignedUserName} vs ${validUser.name}` });
                     }
                 }
                 

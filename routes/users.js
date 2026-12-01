@@ -144,6 +144,7 @@ module.exports = function (router) {
                     }
                 }
                 if (req.body.pendingTasks) {
+                    // need to sort through pending tasks
                     foundUser.pendingTasks = req.body.pendingTasks;
                 }
 
