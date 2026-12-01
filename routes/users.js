@@ -126,7 +126,10 @@ module.exports = function (router) {
                     const nameExists = User.findOne({name: req.body.name});
                     if (!nameExists || nameExists.name == foundUser.name) {
                         foundUser.name = req.body.name;
-                    } else {
+                    } else if (typeof(nameExists.name) != typeof(foundUser.name)) {
+                        res.status(400).json({ message: "Different types" });
+                    }
+                    else {
                         res.status(400).json({ message: "User with name exists." });
                     }
                     
