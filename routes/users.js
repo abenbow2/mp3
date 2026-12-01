@@ -29,15 +29,15 @@ module.exports = function (router) {
                 skip = parseInt(req.query.skip);
             }
             if (req.query.count && req.query.count == true) {
-                const countUsersList = await User.find(whereCommand).select(selection).sort(sortCommand).skip(skip).limit(limit);
+                const countUsersList = await User.find(whereCommand).select(selection).sort(sortCommand).skip(Number(skip)).limit(Number(limit));
                 res.status(200).json(countUsersList.length);
             }
             if (req.query.sort) {
                 sortCommand = JSON.parse(req.query.sort);
-                const usersList = await User.find(whereCommand).select(selection).sort(sortCommand).skip(skip).limit(limit);
+                const usersList = await User.find(whereCommand).select(selection).sort(sortCommand).skip(Number(skip)).limit(Number(limit));
                 res.status(200).json(usersList);
             } else {
-                const usersList = await User.find(whereCommand).select(selection).skip(skip).limit(limit);
+                const usersList = await User.find(whereCommand).select(selection).skip(Number(skip)).limit(Number(limit));
                 res.status(200).json(usersList);
             }
         } catch (error) {
