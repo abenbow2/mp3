@@ -16,7 +16,7 @@ module.exports = function (router) {
             var sortCommand = {};
             var limit = 100;
             var skip = 0;
-            var usersList = [];
+            let usersList = [];
             if (req.query.select) {
                 selection = JSON.parse(req.query.select);
             }

@@ -15,7 +15,7 @@ module.exports = function (router) {
             var sortCommand = {};
             var limit = 100;
             var skip = 0;
-            var tasksList = [];
+            let tasksList = [];
             if (req.query.select) {
                 selection = JSON.parse(req.query.select);
             }
@@ -31,9 +31,10 @@ module.exports = function (router) {
             if (req.query.where) {
                 whereCommand = JSON.parse(req.query.where);
                 const newTasksList = await Task.find(whereCommand).select(selection).sort(sortCommand).skip(skip).limit(Number(limit));
-                res.status(200).json({ message: `${typeof(tasksList)} vs ${typeof(newTasksList)}`, data: newTasksList});
+                tasksList = newTasksList;
             } else {
                 const newTasksList = await Task.find({}).select(selection).sort(sortCommand).skip(skip).limit(Number(limit));
+                tasksList = newTasksList;
                 res.status(200).json({ message: `${typeof(tasksList)} vs ${typeof(newTasksList)}`, data: newTasksList});
             }
             if (req.query.count && req.query.count == true) {
