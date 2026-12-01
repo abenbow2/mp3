@@ -30,7 +30,7 @@ module.exports = function (router) {
             }
             if (req.query.count && req.query.count == true) {
                 const countUsersList = await User.find(whereCommand).select(selection).sort(sortCommand).skip(Number(skip)).limit(Number(limit));
-                res.status(200).json(countUsersList.length);
+                res.status(200).json({message: "OK", data: countUsersList.length});
             }
             if (req.query.sort) {
                 sortCommand = JSON.parse(req.query.sort);
