@@ -155,7 +155,8 @@ module.exports = function (router) {
                 data: {
                     _id: foundUser.id,
                     email: foundUser.email,
-                    name: foundUser.name
+                    name: foundUser.name,
+                    pendingTasks: foundUser.pendingTasks
                     }
                 });
             } else {
